@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import GardenBackground from "../components/GardenBackground.jsx"; 
+import "../components/GardenBackground.css"; 
 import Flower from '../components/Flower'
 import PlantModal from '../components/PlantModal'
 
@@ -12,6 +12,7 @@ const DUMMY_THOUGHTS = [
 ]
 
 function Garden() {
+   
   const gardenRef = useRef(null)
   const [thoughts, setThoughts]     = useState(DUMMY_THOUGHTS)//ill load dummy thoughts
   const [isPlanting, setIsPlanting] = useState(false)//for later
@@ -48,12 +49,14 @@ function Garden() {
   }
 
   return (
+    <div className="garden-container">
+      <div className="garden-bg"></div>
     <div
       ref={gardenRef}
       onClick={handleGardenClick}
       style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}
     >
-      <GardenBackground />
+      
 
       {thoughts.map(thought => (
         <Flower
@@ -71,7 +74,9 @@ function Garden() {
         />
       )}
     </div>
+    </div>
   )
+  
 }
 
 export default Garden

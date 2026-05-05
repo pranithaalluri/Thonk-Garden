@@ -1,31 +1,26 @@
-/* Full-screen container with animated gradient */
-.animated-green-gradient {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
-
-  /* Initial gradient */
-  background: linear-gradient(-45deg, #006400, #228B22, #32CD32, #7CFC00);
-  background-size: 400% 400%;
-
-  /* Animation */
-  animation: greenGradientShift 8s ease infinite;
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
 }
 
-/* Keyframes for smooth gradient movement */
-@keyframes greenGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+ .garden-container {
+   width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative; 
+ }
+
+
+.garden-bg {
+   position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh; 
+
+  background-image: url('./images/GrassDrawing.png'); 
+   background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; 
 }
